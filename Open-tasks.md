@@ -4,31 +4,36 @@ What do we need to do to make this usable again?
 - [x] get app to compile and run in simulator
 - [x] stand up minimal OpenStreetMap data source
 - [x] get app to compile and run on device without iOS developer account
-  - [x] remove iCloud key/value storage
-  - [x] remove push notifications
+  - [x] disable iCloud key/value storage
+  - [x] disable push notifications
 - [ ] restore critical missing functionality
   - [ ] search
   - [ ] others?
 - [ ] establish permanent OpenStreetMap data source
+- [ ] rebrand app (find/replace "AppName" -> Openscape?)
 - [ ] build and submit to app store
 
 ## App changes
 - [ ] replace missing URLs
-  - [ ] privacy policy, terms of use
   - [ ] backend server -- turn into a configurable setting?
+  - [ ] privacy policy, terms of use
+  - [ ] blob storage (what is this used for?)
+  - [ ] telemetry (remove?)
+  - [ ] others?
 - [ ] restore search functionality
 
 ## Back-end changes
-- [x] fix imposm + Python-based ingestion service code
-  - [x] missing file: kubescape.py
-  - [x] fix Dockerfiles
-  - [x] docker-compose for PostGIS + ingest + tile services
-- [ ] fix osm2pgsql + Rust-based ingestion service code
-  - [x] fix Dockerfile
-  - [ ] docker-compose for PostGIS + ingest + tile services
-- [ ] create alternative back-end(s) with lower storage footprint?
-  - [x] server that translates queries and forwards to Overpass server -- see [Overscape](https://github.com/openscape-community/overscape-server)
-  - [ ] no-server setup: map data bundles for download
+- [x] need at least one of the following:
+  - [x] fix imposm + Python-based ingestion service code (svcs/data)
+    - [x] missing file: kubescape.py
+    - [x] fix Dockerfiles
+    - [x] docker-compose for PostGIS + ingest + tile services
+  - [ ] fix osm2pgsql + Rust-based ingestion service code (svcs/data/misc)
+    - [x] fix Dockerfile
+    - [ ] docker-compose for PostGIS + ingest + tile services
+  - [x] create alternative back-end(s) with lower storage footprint?
+    - [x] server that translates queries and forwards to Overpass server -- see [Overscape](https://github.com/openscape-community/overscape-server)
+    - [ ] offline setup: downloadable map data bundles
 - [ ] permanent hosting
   - [ ] Azure setup?
   - [ ] physical hardware?
