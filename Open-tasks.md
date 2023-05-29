@@ -10,17 +10,22 @@ What do we need to do to make this usable again?
   - [ ] search
   - [ ] others?
 - [ ] establish permanent OpenStreetMap data source
-- [ ] rebrand app (find/replace "AppName" -> Openscape?)
 - [ ] build and submit to app store
 
 ## App changes
-- [ ] replace missing URLs
-  - [ ] backend server -- turn into a configurable setting?
-  - [ ] privacy policy, terms of use
-  - [ ] blob storage (what is this used for?)
-  - [ ] telemetry (remove?)
-  - [ ] others?
 - [ ] restore search functionality
+- [ ] replace or remove missing URLs
+  - [ ] backend server -- turn into a configurable setting?
+  - [ ] privacy policy
+  - [ ] terms of use
+  - [ ] blog
+  - [ ] telemetry
+  - [ ] feedback
+  - [ ] others?
+- [ ] rebrand app
+  - [x] find/replace "AppName" -> Openscape
+  - [x] find/replace "CompanyName" -> Openscape Community
+  - [ ] replace remaining instances of Soundscape
 
 ## Back-end changes
 - [x] need at least one of the following:
