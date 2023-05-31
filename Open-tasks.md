@@ -6,22 +6,23 @@ What do we need to do to make this usable again?
 - [x] get app to compile and run on device without iOS developer account
   - [x] disable iCloud key/value storage
   - [x] disable push notifications
-- [ ] restore critical missing functionality
-  - [ ] search
-  - [ ] others?
-- [ ] establish permanent OpenStreetMap data source
+- [x] restore search functionality
+- [ ] establish permanent tile data source
+- [ ] establish permanent search service
 - [ ] build and submit to app store
 
 ## App changes
-- [ ] restore search functionality
+- [x] restore search functionality -- see [issue #2](https://github.com/openscape-community/openscape/issues/2)
 - [ ] replace or remove missing URLs
-  - [ ] backend server -- turn into a configurable setting?
+  - [ ] tile server
+  - [ ] search server
   - [ ] privacy policy
   - [ ] terms of use
-  - [ ] blog
+  - [x] blog (removed)
+  - [x] Recreation Activities menu item (removed)
   - [ ] telemetry
-  - [ ] feedback
-  - [ ] others?
+  - [ ] feedback email address
+  - [ ] app store ID for "Rate" link
 - [ ] rebrand app
   - [x] find/replace "AppName" -> Openscape
   - [x] find/replace "CompanyName" -> Openscape Community
