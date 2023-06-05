@@ -18,7 +18,7 @@ Hosting the full planet data is prohibitive in terms of cost and maintenance. Bu
     1. Overpass servers -- may be rate-limited
     2. [Bunting Labs](https://buntinglabs.com/solutions/openstreetmap-extracts) has a [free tier](https://buntinglabs.com/pricing)
         1. Can only filter features by one tag at a time?
-        2. The free tier is limited to 10M OSM features/month. Back of the envelope: A single tile in a relatively dense area could have 100s of features, and a single location pulls in ~10 tiles. So, ~1,000 features for a person standing still, maybe 10,000 for taking a walk, meaning 1,000 user-walks per month.
+        2. The free tier is limited to 10M OSM features/month. Back of the envelope: A single tile in a relatively dense area could have 100s of features, and a single location pulls in ~10 tiles. So, ~1,000 features for a person standing still, maybe 10,000 for taking a walk, meaning 1,000 user-walks per month. (NB: Given the heavy caching in the app, multiple walks in the same area wouldn't count toward the request limit)
 2. On a developer machine, create all possible GeoJSON files, and serve them as static content.
     1. Not really practical for all 4^16 = 4.2 billion tiles in the world (https://wiki.openstreetmap.org/wiki/Zoom_levels)
 3. User is responsible for creating/downloading data they need and loading it onto their device.
