@@ -21,6 +21,8 @@ Hosting the full planet data is prohibitive in terms of cost and maintenance. Bu
         2. The free tier is limited to 10M OSM features/month. Back of the envelope: A single tile in a relatively dense area could have 100s of features, and a single location pulls in ~10 tiles. So, ~1,000 features for a person standing still, maybe 10,000 for taking a walk, meaning 1,000 user-walks per month. (NB: Given the heavy caching in the app, multiple walks in the same area wouldn't count toward the request limit)
 2. On a developer machine, create all possible GeoJSON files, and serve them as static content.
     1. Not really practical for all 4^16 = 4.2 billion tiles in the world (https://wiki.openstreetmap.org/wiki/Zoom_levels)
+3. Use P2P/decentralized storage for static tile data.
+    1. Some work has been done to get [OSM on IPFS](https://github.com/lazyweirdo/osm-ipfs-proxy), but probably not reliable/performant enough to serve as a backend service.
 3. User is responsible for creating/downloading data they need and loading it onto their device.
     1. Various sources for.pdf files
         1. whole country/state from geofabrik, manual cropping/filtering through e.g. [osmium/osmosis](https://docs.opentripplanner.org/en/v2.2.0/Preparing-OSM/)
@@ -31,3 +33,7 @@ Hosting the full planet data is prohibitive in terms of cost and maintenance. Bu
 4. App fetches published .pbf files for larger regions
     1. On-device .pbf file parsing?
         1. Some similarity to what is asked here, without the rendering: https://www.reddit.com/r/openstreetmap/comments/yvdj9w/can_i_render_tiles_directly_from_osmpbf_data/
+
+## Available data/compute resources
+- Github actions (unlimited minutes for public repos)
+- Cloudflare Workers
