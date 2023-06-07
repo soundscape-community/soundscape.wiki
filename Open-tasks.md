@@ -7,6 +7,7 @@ What do we need to do to make this usable again?
   - [x] disable iCloud key/value storage
   - [x] disable push notifications
 - [x] restore search functionality
+- [ ] Github Action to automatically build/text
 - [ ] establish permanent tile data source
 - [ ] establish permanent search service
 - [ ] build and submit to app store
@@ -37,9 +38,10 @@ What do we need to do to make this usable again?
   - [ ] fix osm2pgsql + Rust-based ingestion service code (svcs/data/misc)
     - [x] fix Dockerfile
     - [ ] docker-compose for PostGIS + ingest + tile services
-  - [x] create alternative back-end(s) with lower storage footprint?
+  - [x] create alternative back-end(s) with lower storage and/or compute footprint?
     - [x] server that translates queries and forwards to Overpass server -- see [Overscape](https://github.com/openscape-community/overscape-server)
     - [ ] offline setup: downloadable map data bundles
+    - [ ] static hosting of JSON tiles -- see [issue #8](https://github.com/openscape-community/openscape/issues/8)
 - [ ] permanent hosting
   - [ ] Azure setup?
   - [ ] physical hardware?
