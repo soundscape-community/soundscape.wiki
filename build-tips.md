@@ -19,9 +19,9 @@ Please consider contributing any changes you may make back to the project - join
 Xcode 14.3 apparently introduced a bug with cocopods and imbedding frameworks into an apps archive. You'll encounter this after running pod install, then choosing a build target and creating an archive.  
 The solution (as found [here](https://stackoverflow.com/questions/75921899/run-custom-shell-script-cp-embed-pods-frameworks) and adapted for Openscape), is:
 * Open up "apps/iOS/pods/Target Support files/Pods-Openscape/Pods-Openscape-frameworks.sh"
-* On line 44, add "-s" after the readlink, so it reads
+* On line 44, add "-f" after the readlink, so it reads
 ```
     source="$(readlink -f "${source}")"
 ```
 
-Save the file and build your archive again. Remember that you need to make this change any time codopods re-generates that script, or if you remove the pods directory and run pod install again.
+Save the file and build your archive again. Remember that you need to make this change any time cocopods re-generates that script, or if you remove the pods directory and run pod install again.
