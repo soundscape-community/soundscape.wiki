@@ -1,4 +1,6 @@
 # Openscape building tips
+This is a collection of tips to help build a local copy of Openscape.
+
 ## Build without a development account
 If you don't have an Apple Developer account and you want to build openscape, do the following:
 * Open GuideDogs.xcworkspace in xcode.
@@ -10,7 +12,8 @@ If you don't have an Apple Developer account and you want to build openscape, do
 * Either expand and change any other signing settings for build types if you need to (E.G. for release as well), or move on to the next step.
 * Find the remove buttons for any capabilities. Specifically ones for notifications, cloud sync and associated domains. These require entitlements granted by a paid dev account.
 
-Once finished, you should be able to build the app, ready for development. Note that the mentioned capabilities being disabled that the locally built Openscape won't support syncing markers via iCloud, opening links to markers (since it requires associated domains), or notifications.
+Once finished, you should be able to build the app, ready for development. Note that with the mentioned capabilities being disabled, the locally built Openscape won't support syncing markers via iCloud, opening links to markers (since it requires associated domains), or notifications.
+Please consider contributing any changes you may make back to the project - join us on discord to discuss, comment in or create an issue for your proposed change and file a PR!
 
 ## Fixing archive builds for test flight
 Xcode 14.3 apparently introduced a bug with cocopods and imbedding frameworks into an apps archive. You'll encounter this after running pod install, then choosing a build target and creating an archive.  
