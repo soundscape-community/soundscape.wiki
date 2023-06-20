@@ -14,7 +14,7 @@ Once finished, you should be able to build the app, ready for development. Note 
 
 ## Fixing archive builds for test flight
 Xcode 14.3 apparently introduced a bug with cocopods and imbedding frameworks into an apps archive. You'll encounter this after running pod install, then choosing a build target and creating an archive.  
-The solution (as found [here]() and adapted for Openscape), is:
+The solution (as found [here](https://stackoverflow.com/questions/75921899/run-custom-shell-script-cp-embed-pods-frameworks) and adapted for Openscape), is:
 * Open up "apps/iOS/pods/Target Support files/Pods-Openscape/Pods-Openscape-frameworks.sh"
 * On line 44, add "-s" after the readlink, so it reads
 ```
