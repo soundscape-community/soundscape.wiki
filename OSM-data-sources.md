@@ -4,7 +4,9 @@ Is it possible to get all the OSM data we need without maintaining our own serve
 
 OSM data is public, but in a format that requires additional processing/loading to be useful to an application.
 
-The app currently fetches OSM data from its own servers in tiles at zoom level 16, and tries to maintain coverage within 500m of the user's current position. This coverage area corresponds to 9-16 tiles, and also corresponds to the number of server requests made at an unfamiliar location (growing as the user moves).
+Soundscape fetches OSM data from dedicated servers as map tiles in GeoJSON format. Soundscape uses a fixed granularity for the tiles, namely zoom level 16 (approximately 20 tiles per square mile).
+
+Soundscape tries to maintain data coverage within 500m of the user's current position, which corresponds to 9-16 tiles. When a user loads Soundscape in a new location, either through their real position or via Street Preview , the app immediately makes a flurry of tile requests to the server to populate its device-local cache.
 
 See Soundscape documentation:
 - [iOS Client Overview: Data Management](https://github.com/openscape-community/openscape/blob/main/docs/ios-client/overview.md#data-management)
@@ -19,8 +21,9 @@ Hosting the full planet data is prohibitive in terms of cost and maintenance. Bu
     2. [Bunting Labs](https://buntinglabs.com/solutions/openstreetmap-extracts) has a [free tier](https://buntinglabs.com/pricing)
         1. Can only filter features by one tag at a time?
         2. The free tier is limited to 10M OSM features/month. Back of the envelope: A single tile in a relatively dense area could have 100s of features, and a single location pulls in ~10 tiles. So, ~1,000 features for a person standing still, maybe 10,000 for taking a walk, meaning 1,000 user-walks per month. (NB: Given the heavy caching in the app, multiple walks in the same area wouldn't count toward the request limit)
-2. On a developer machine, create all possible GeoJSON files, and serve them as static content.
-    1. Not really practical for all 4^16 = 4.2 billion tiles in the world (https://wiki.openstreetmap.org/wiki/Zoom_levels)
+2. On a developer machine or a build server, create all possible GeoJSON files, and serve them as static content.
+    1. Not really practical for all 4^16 = 4.2 billion tiles in the world (https://wiki.openstreetmap.org/wiki/Zoom_levels), but could be used to pre-populate tiles for popular metro areas.
+    2. Proof of concept using GitHub Actions, with discussion: https://github.com/openscape-community/openscape/issues/8
 3. Use P2P/decentralized storage for static tile data.
     1. Some work has been done to get [OSM on IPFS](https://github.com/lazyweirdo/osm-ipfs-proxy), but probably not reliable/performant enough to serve as a backend service.
 3. User is responsible for creating/downloading data they need and loading it onto their device.
