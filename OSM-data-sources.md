@@ -45,6 +45,10 @@ See Soundscape documentation:
 4. App fetches published .pbf files for larger regions
     1. On-device .pbf file parsing?
         1. Some similarity to what is asked here, without the rendering: https://www.reddit.com/r/openstreetmap/comments/yvdj9w/can_i_render_tiles_directly_from_osmpbf_data/
+    2. Use [DuckDB](https://duckdb.org/) to directly query bulk data hosted as static files.
+        1. Is the query performance is good enough for an interactive application?
+        2. Some (seemingly active) work has been done to use DuckDB against OSM PBF files: https://github.com/duckdblabs/duckdb_spatial
+
 
 ### Available data/compute resources
 - GitHub Actions -- unlimited minutes for public repos
@@ -56,3 +60,7 @@ When a request is received, return the first of these to match:
 2. Our PostGIS server populated with as much of the world loaded as we have space for
 3. PostGIS servers belonging to partners maintaining data for specific countries/regions
 3. As a last resort, public Overpass servers via Overscape
+
+## Non-OSM data sources
+
+Overture Maps data: https://github.com/OvertureMaps/data
