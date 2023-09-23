@@ -20,7 +20,7 @@ flowchart TD
 ```
 
 ## Description
-There are two servers running in containers, the import server and the tile server. The import server fetches OpenStreetMap data for the entire planet (approx. 100GB) on a weekly basis. The import server loads the data into a PostGIS instance.
+There are three servers running in containers: the import server, the tile server, and a PostGIS instance. The import server fetches OpenStreetMap data for the entire planet (approx. 100GB) on a weekly basis. The import server loads the data into the PostGIS instance.
 
 The PostGIS instance contains three databases, named import, spare, and active. The three databases are rotated, i.e. when the import completes, import becomes active, active becomes spare, and spare is overwritten by the next import. All together, the three databases take up less than 3TB of space.
 
