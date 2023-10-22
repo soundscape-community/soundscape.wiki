@@ -26,7 +26,34 @@ The PostGIS instance contains three schema namespaces within one database, named
 
 The tile server responds to queries from the iOS app by querying the active PostGIS database. The queries from the app are for map tiles in JSON format, each corresponding to a 1/20th square mile area. A user session triggers at least tens and potentially hundreds of map tile requests. The tile data responses are cached by the app.
 
-## Commentary
-The architecture as described generally captures what Microsoft provided using Kubernetes on Azure.
+## Single-host setup
+The architecture above generally captures what Microsoft provided using Kubernetes on Azure. But all components can also run on a single traditional server using docker-compose.
 
-The bare minimum architecture omits the import server and uses a single database schema in a PostGIS instance. This provides no means of updating data nor any failover for planned or unplanned downtime.
+### Specifications
+* CPU: Intel Core i7-8700 (6-core, 3.20GHz)
+* RAM: 4x16GB DDR4
+* HDD: 2x1TB NVMe SSD M.2
+
+As of late 2023, the above can be found fairly cheap in a [Hetzner server auction](https://www.hetzner.com/sb).
+
+We've used these specs to achieve a full-planet import in under 10 hours.
+
+### Setup
+* OS: debian bookworm image from Hetzner
+* root partition 50GB mirror on /dev/md0
+* 2GB swap partition on each ssd
+* rest is a striped volume /dev/md/home mounted on /home
+* official docker packages installed
+* soundscape user
+* password logins by ssh disabled (/etc/ssh/sshd_config.d/local.conf)
+* /var/lib/docker is bind mounted from /home/docker
+* in postgresql.conf (data_postgis volume) changed max_wal_size to 10GB and fsync=off to improve import performance
+
+#### /etc/caddy/Caddyfile
+```
+# Soundscape back-end services
+newprod0.openscape.io {
+        reverse_proxy localhost:8080
+        header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+}
+```
