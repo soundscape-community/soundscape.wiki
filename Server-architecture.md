@@ -1,7 +1,7 @@
 ## Diagram
 ```mermaid
 flowchart TD
-    data[OpenStreetMap planet data] -->|".pdf file (~100GB)"| import
+    data[OpenStreetMap planet data] -->|".pbf file (~100GB)"| import
     subgraph Container 1
         import(ingest server)
     end
@@ -50,10 +50,4 @@ We've used these specs to achieve a full-planet import in under 10 hours.
 * in postgresql.conf (data_postgis volume) changed max_wal_size to 10GB and fsync=off to improve import performance
 
 #### /etc/caddy/Caddyfile
-```
-# Soundscape back-end services
-newprod0.openscape.io {
-        reverse_proxy localhost:8080
-        header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
-}
-```
+See [svcs/data/caddy](https://github.com/soundscape-community/soundscape/tree/main/svcs/data/caddy).
