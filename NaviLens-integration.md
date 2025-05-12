@@ -15,7 +15,7 @@ See PR [#135](https://github.com/soundscape-community/soundscape/pull/135)
 
 ### Infrastructure to load non-OSM data on demand
 1. Add an `ingest_non_osm.py` script that ingests the non-OSM data on demand. This same code is also called by `ingest.py` during scheduled OSM ingestion. See commit b497a07.
-2. Update `docker-compose.yml` to mount `non_osm_data` as a volume on the ingest container.
+2. Update `docker-compose.yml` to mount `non_osm_data` as a volume on the ingest container. This avoids bloating the container with a copy of the data , and also allows the data to be updated without rebuilding the image.
 
 ## Front-end
 
