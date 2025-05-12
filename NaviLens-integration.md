@@ -27,7 +27,7 @@ See PR [#144](https://github.com/soundscape-community/soundscape/pull/144)
 Also required adding 'navilens' URL scheme to info.plist. See commit 90d0d65
 
 ### Announce NaviLens availability in spoken callouts
-See PR [#166********](https://github.com/soundscape-community/soundscape/pull/166)
+See PR [#166](https://github.com/soundscape-community/soundscape/pull/166)
 
 ### Add NaviLens button to app home screen when in range
 See PR [#174](https://github.com/soundscape-community/soundscape/pull/174)
