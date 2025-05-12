@@ -2,6 +2,8 @@ This page explains the source code-level changes that were necessary to add Navi
 
 ## Back-end
 
+NaviLens-enabled locations are not generally tagged in OpenStreetMap. However, provided with a set of latitudes/longitudes of NaviLens codes, we can construct synthetic OSM-like data points in Soundscape's database that the app will recognize without substantive changes. These synthetic data points are marked with `"qr_code:navilens": "yes"` in their feature properties.
+
 ### Support for non-OSM data
 See PR [#135](https://github.com/soundscape-community/soundscape/pull/135)
 
@@ -17,20 +19,20 @@ See PR [#135](https://github.com/soundscape-community/soundscape/pull/135)
 
 ## Front-end
 
+NaviLens features received from the backend will be classified as a new `SuperCategory` type `navilens`. This facilitates associating a different sound effect type with callouts for NaviLens-enabled locations. It also allows us to display different buttons on location detail or destination card views, notably offering to launch the NaviLens app.
+
 ### Add action to launch NaviLens from location detail view
 See PR [#144](https://github.com/soundscape-community/soundscape/pull/144)
 
 Also required adding 'navilens' URL scheme to info.plist. See commit 90d0d65
 
 ### Announce NaviLens availability in spoken callouts
-See PR [#166](https://github.com/soundscape-community/soundscape/pull/166)
+See PR [#166********](https://github.com/soundscape-community/soundscape/pull/166)
 
 ### Add NaviLens button to app home screen when in range
 See PR [#174](https://github.com/soundscape-community/soundscape/pull/174)
 
-Implements a `NavilensRecommender` class, which renders a button on the home screen to launch NaviLens when the user is within 30m of any NaviLens-tagged POI. This is closely based on the existing `RouteRecommender` which shows a suggested route on the home screen when the user is near an existing route's waypoint.
+Implemented a `NavilensRecommender` class to render a button on the home screen to launch NaviLens when the user is within 30m of any NaviLens-tagged POI. Subsequent PR #179 changed this behavior to set a beacon instead of launching NaviLens if the destination is further away than the current GPS accuracy.
 
 ### Add NaviLens Codes as Nearby Places filter
 See PR [#179](https://github.com/soundscape-community/soundscape/pull/179)
-
-Also changed the home screen NaviLens suggestion action to set a beacon instead of launching NaviLens if the destination is further away than the current GPS accuracy. We similarly combine the start beacon and launch NaviLens actions on the location detail screen.
