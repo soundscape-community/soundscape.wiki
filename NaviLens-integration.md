@@ -1,0 +1,35 @@
+This page explains the source code-level changes that were necessary to add NaviLens-related functionality to Soundscape. The goal is both to describe the functionality and also serve as a guide for future developers looking to implement similar functionality.
+
+## Back-end
+See PR [#135](https://github.com/soundscape-community/soundscape/pull/135)
+
+### Support for non-OSM data
+1. Add a `non_osm_data` table to the database.
+2. Add a clause to the SQL `soundscape_tile` function to include rows from `non_osm_data` in addition to the OSM data in the served map tiles.
+3. Add an `--extradatadir` argument to `ingest.py`, which specifies an optional directory containing CSV files to be loaded into the `non_osm_data` table during database provisioning.
+    1. Each CSV must have at least four columns: `latitude`, `longitude`, `feature_type`, and `feature_value`. All other columns will be saved/served as key/value pairs in the item's properties.
+    2. Each row is assigned a large positive value for `osm_id` to ensure it does not conflict with any real OSM objects.
+
+### Infrastructure to load non-OSM data on demand
+1. Add an `ingest_non_osm.py` script that ingests the non-OSM data on demand. This same code is also called by `ingest.py` during scheduled OSM ingestion. See commit b497a07.
+2. Update `docker-compose.yml` to mount `non_osm_data` as a volume on the ingest container.
+
+## Front-end
+
+### Add action to launch NaviLens from location detail view
+See PR [#144](https://github.com/soundscape-community/soundscape/pull/144)
+
+Also required adding 'navilens' URL scheme to info.plist. See commit 90d0d65
+
+### Announce NaviLens availability in spoken callouts
+See PR [#166](https://github.com/soundscape-community/soundscape/pull/166)
+
+### Add NaviLens button to app home screen when in range
+See PR [#174](https://github.com/soundscape-community/soundscape/pull/174)
+
+Implements a `NavilensRecommender` class, which renders a button on the home screen to launch NaviLens when the user is within 30m of any NaviLens-tagged POI. This is closely based on the existing `RouteRecommender` which shows a suggested route on the home screen when the user is near an existing route's waypoint.
+
+### Add NaviLens Codes as Nearby Places filter
+See PR [#179](https://github.com/soundscape-community/soundscape/pull/179)
+
+Also changed the home screen NaviLens suggestion action to set a beacon instead of launching NaviLens if the destination is further away than the current GPS accuracy. We similarly combine the start beacon and launch NaviLens actions on the location detail screen.
