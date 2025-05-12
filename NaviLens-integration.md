@@ -1,9 +1,10 @@
 This page explains the source code-level changes that were necessary to add NaviLens-related functionality to Soundscape. The goal is both to describe the functionality and also serve as a guide for future developers looking to implement similar functionality.
 
 ## Back-end
-See PR [#135](https://github.com/soundscape-community/soundscape/pull/135)
 
 ### Support for non-OSM data
+See PR [#135](https://github.com/soundscape-community/soundscape/pull/135)
+
 1. Add a `non_osm_data` table to the database.
 2. Add a clause to the SQL `soundscape_tile` function to include rows from `non_osm_data` in addition to the OSM data in the served map tiles.
 3. Add an `--extradatadir` argument to `ingest.py`, which specifies an optional directory containing CSV files to be loaded into the `non_osm_data` table during database provisioning.
