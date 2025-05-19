@@ -1,8 +1,8 @@
-This page explains the source code-level changes that were necessary to add NaviLens-related functionality to Soundscape. The goal is both to describe the functionality and also serve as a guide for future developers looking to implement similar functionality.
+This page explains the source code-level changes that were necessary to add NaviLens-related functionality to Soundscape. The goal is both to describe the implementation and also serve as a guide for future developers looking to make comparable changes.
 
 ## Back-end
 
-NaviLens-enabled locations are not generally tagged in OpenStreetMap. However, provided with a set of latitudes/longitudes of NaviLens codes, we can construct synthetic OSM-like data points in Soundscape's database that the app will recognize without substantive changes. These synthetic data points are marked with `"qr_code:navilens": "yes"` in their feature properties.
+NaviLens-enabled locations are not generally tagged in OpenStreetMap. However, provided with a set of latitudes/longitudes where NaviLens codes exist, we can store and serve data points that the app can treat like normal OSM features. In the GeoJSON served by the tile server, these synthetic data points are marked with `"qr_code:navilens": "yes"` in their properties.
 
 ### Support for non-OSM data
 See PR [#135](https://github.com/soundscape-community/soundscape/pull/135)
