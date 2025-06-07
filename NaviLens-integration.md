@@ -24,7 +24,7 @@ NaviLens features received from the backend will be classified as a new `SuperCa
 ### Add action to launch NaviLens from location detail view
 See PR [#144](https://github.com/soundscape-community/soundscape/pull/144)
 
-Also required adding 'navilens' URL scheme to info.plist. See commit 90d0d65
+Also required adding 'navilens' URL scheme to info.plist. See commit [90d0d65](https://github.com/soundscape-community/soundscape/commit/90d0d6534f5c11ec2b19f8e886560fa2a4f6bfe3)
 
 ### Announce NaviLens availability in spoken callouts
 See PR [#166](https://github.com/soundscape-community/soundscape/pull/166)
@@ -36,3 +36,6 @@ Implemented a `NavilensRecommender` class to render a button on the home screen 
 
 ### Add NaviLens Codes as Nearby Places filter
 See PR [#179](https://github.com/soundscape-community/soundscape/pull/179)
+
+### Enter sleep mode before launching NaviLens
+See commit [8812232](https://github.com/soundscape-community/soundscape/commit/881223203092511620929839b52efa033866daba)
